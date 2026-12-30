@@ -17,7 +17,10 @@ The interface, links and syntax highlighting are grey. These turn red:
 
 ## Install
 
-The theme is not in the Obsidian theme directory yet, so install it by hand:
+1. Open Settings → Appearance and click **Manage** next to Themes.
+2. Search for **Redacted** and click **Install and use**.
+
+To install it by hand instead:
 
 1. Download [`manifest.json`](https://github.com/Erni0k/Redacted/raw/main/manifest.json) and [`theme.css`](https://github.com/Erni0k/Redacted/raw/main/theme.css).
 2. Put both in `<vault>/.obsidian/themes/Redacted/`.
