@@ -1,0 +1,73 @@
+command-palette-ribbon lucide-terminal lucide-terminal-square lucide-square-terminal | >_
+help lucide-help-circle lucide-circle-help lucide-circle-question-mark | ?
+lucide-info | i
+insert-template-ribbon lucide-files lucide-copy | cp
+lucide-clipboard lucide-clipboard-list | ^V
+links-coming-in | >|
+links-going-out | |>
+lucide-archive | ar
+lucide-arrow-left | <-
+lucide-arrow-right | ->
+lucide-arrow-up-right lucide-external-link external-link | ./
+lucide-forward | =>
+lucide-book-open | -r
+lucide-bookmark | *
+lucide-bookmark-plus | *+
+lucide-calendar lucide-calendar-days | @
+lucide-check | ok
+lucide-chevron-down | v
+lucide-chevron-right | >
+lucide-chevrons-down-up | -
+lucide-chevrons-up-down | ^v
+lucide-circle-alert lucide-alert-circle | ~!
+lucide-octagon-alert lucide-alert-octagon | !!
+lucide-triangle-alert lucide-alert-triangle | !
+lucide-edit lucide-square-pen | -w
+lucide-edit-3 lucide-pencil lucide-pen | vi
+lucide-ellipsis lucide-more-horizontal | ..
+lucide-more-vertical lucide-ellipsis-vertical | :
+lucide-file lucide-file-text | f
+lucide-file-plus | a+
+lucide-file-search | ?f
+lucide-folder-closed lucide-folder | ~/
+lucide-folder-open | cd
+lucide-folder-plus | md
+lucide-folder-search | ?/
+lucide-folder-tree lucide-list-tree | mv
+lucide-flag | F{
+lucide-gallery-vertical | ==
+lucide-git-fork lucide-git-branch | o<
+lucide-git-merge | &&
+lucide-history | ^R
+lucide-rotate-ccw lucide-undo-2 | ^Z
+lucide-layout-dashboard | ::
+lucide-layout-list | :=
+lucide-link | ln
+lucide-list lucide-list-bullet | ls
+lucide-text lucide-align-left | wc
+lucide-sort-asc arrow-up-narrow-wide lucide-arrow-up-narrow-wide | s^
+lucide-move-vertical | ^v
+lucide-picture-in-picture lucide-picture-in-picture-2 | []
+lucide-pin | ^!
+lucide-plus | +
+lucide-x | x
+lucide-search | /
+lucide-separator-horizontal | --
+lucide-separator-vertical | ||
+lucide-settings lucide-sliders-horizontal | rc
+lucide-tags lucide-tag | #
+lucide-trash-2 lucide-trash | rm
+open-vault vault | ~
+sidebar-toggle-button-icon | [|
+sync-small lucide-refresh-cw | <>
+uppercase-lowercase-a | Aa
+lucide-code lucide-code-2 lucide-code-xml | {}
+lucide-eye | r-
+lucide-lock | ##
+lucide-fingerprint | id
+lucide-bug | db
+lucide-zap | $!
+lucide-flame | **
+lucide-quote | "
+lucide-check-circle-2 lucide-circle-check lucide-check-square lucide-square-check | ok
+lucide-graph dot-network | o-

@@ -1,0 +1,523 @@
+/* @settings
+name: Redacted
+id: redacted
+settings:
+  - id: rd-mono-prose
+    title: Monospace prose
+    description: Use the monospace font for note text, not only for headings and code
+    type: class-toggle
+    default: false
+  - id: rd-unix-icons
+    title: Unix icons
+    description: Replace icons with shell shorthand such as rm, cp, mv and ~/
+    type: class-toggle
+    default: false
+  - id: rd-default-icons
+    title: Default Obsidian icons
+    description: Turn off the custom icons
+    type: class-toggle
+    default: false
+  - id: rd-focus
+    title: Quiet chrome
+    description: Dim the sidebars, tabs and status bar until you hover them
+    type: class-toggle
+    default: false
+  - id: rd-redact-all
+    title: Redact highlights everywhere
+    description: Turn every ==highlight== into a redaction bar, not only in notes with the redact class
+    type: class-toggle
+    default: false
+  - id: rd-no-http-flag
+    title: Do not flag http links
+    description: Show unencrypted http links like any other external link
+    type: class-toggle
+    default: false
+*/
+
+/* ---------- Tokens ---------- */
+
+body {
+  --font-monospace-theme: "Theme Mono";
+  --radius-s: 2px;
+  --radius-m: 3px;
+  --radius-l: 4px;
+  --radius-xl: 6px;
+
+  --file-line-width: 720px;
+  --line-height-normal: 1.65;
+  --bold-weight: 600;
+
+  --h1-font: var(--font-monospace);
+  --h2-font: var(--font-monospace);
+  --h3-font: var(--font-monospace);
+  --h4-font: var(--font-monospace);
+  --h5-font: var(--font-monospace);
+  --h6-font: var(--font-monospace);
+  --h1-size: 1.5em;
+  --h2-size: 1.22em;
+  --h3-size: 1.05em;
+  --h4-size: 1em;
+  --h5-size: 0.92em;
+  --h6-size: 0.92em;
+  --h1-weight: 600;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 400;
+  --h5-weight: 400;
+  --h6-weight: 400;
+  --h1-letter-spacing: -0.02em;
+  --h2-letter-spacing: -0.01em;
+  --h4-color: var(--text-muted);
+  --h5-color: var(--text-muted);
+  --h6-color: var(--text-faint);
+  --inline-title-font: var(--font-monospace);
+  --inline-title-size: 1.7em;
+  --inline-title-weight: 600;
+
+  /* Links: colour means trust */
+  --link-decoration: none;
+  --link-decoration-hover: underline;
+  --link-external-color: var(--text-normal);
+  --link-external-color-hover: var(--text-normal);
+  --link-external-decoration: underline;
+  --link-unresolved-color: var(--text-muted);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: var(--text-faint);
+
+  --tag-background: transparent;
+  --tag-background-hover: var(--background-modifier-hover);
+  --tag-color: var(--text-muted);
+  --tag-color-hover: var(--text-normal);
+  --tag-border-color: var(--background-modifier-border-hover);
+  --tag-border-color-hover: var(--text-faint);
+  --tag-border-width: 1px;
+  --tag-radius: var(--radius-s);
+  --tag-padding-x: 0.45em;
+  --tag-padding-y: 0.1em;
+
+  --code-size: 0.875em;
+  --code-radius: var(--radius-s);
+  --code-background: var(--background-primary-alt);
+  --code-normal: var(--text-normal);
+  --code-comment: var(--text-faint);
+  --code-punctuation: var(--text-muted);
+  --code-operator: var(--text-muted);
+  --code-keyword: var(--text-muted);
+  --code-tag: var(--text-muted);
+  --code-important: var(--text-normal);
+  --code-function: var(--text-normal);
+  --code-property: var(--text-normal);
+  --code-string: var(--text-accent);
+  --code-value: var(--text-accent);
+
+  --blockquote-border-thickness: 1px;
+  --blockquote-border-color: var(--text-faint);
+  --blockquote-color: var(--text-muted);
+
+  --table-header-font: var(--font-monospace);
+  --table-header-size: 0.86em;
+  --table-header-weight: 400;
+  --table-header-color: var(--text-muted);
+  --table-header-border-width: 0;
+  --table-column-first-border-width: 0;
+  --table-column-last-border-width: 0;
+  --table-row-last-border-width: 0;
+  --table-border-color: var(--background-modifier-border);
+
+  --checkbox-radius: var(--radius-s);
+  --checkbox-size: 0.95em;
+  --checklist-done-decoration: none;
+  --checklist-done-color: var(--text-faint);
+
+  --metadata-label-font: var(--font-monospace);
+  --metadata-label-font-size: 0.8em;
+  --metadata-input-font-size: 0.86em;
+
+  --callout-radius: 0;
+  --callout-border-width: 0;
+  --callout-padding: 0.1em 0 0.1em 1em;
+  --callout-title-size: 0.92em;
+  --callout-title-weight: 600;
+  --callout-content-padding: 0;
+
+  --status-bar-background: var(--background-primary);
+  --status-bar-border-width: 0;
+  --status-bar-text-color: var(--text-faint);
+  --ribbon-background: var(--background-primary);
+  --tab-container-background: var(--background-primary);
+  --titlebar-background: var(--background-primary);
+  --titlebar-background-focused: var(--background-primary);
+  --tab-curve: 0px;
+  --tab-radius-active: 0;
+  --tab-outline-width: 0px;
+  --titlebar-border-width: 0;
+  --nav-item-radius: var(--radius-s);
+  --hr-thickness: 1px;
+
+  --callout-default: var(--rd-low-rgb);
+  --callout-info: var(--rd-low-rgb);
+  --callout-todo: var(--rd-low-rgb);
+  --callout-question: var(--rd-medium-rgb);
+  --callout-warning: var(--rd-high-rgb);
+  --callout-error: var(--rd-critical-rgb);
+  --callout-fail: var(--rd-critical-rgb);
+  --callout-bug: var(--rd-critical-rgb);
+  --callout-success: var(--rd-trust-rgb);
+  --callout-tip: var(--rd-trust-rgb);
+  --callout-important: var(--rd-medium-rgb);
+  --callout-summary: var(--rd-neutral-rgb);
+  --callout-example: var(--rd-neutral-rgb);
+  --callout-quote: var(--rd-neutral-rgb);
+
+  --rd-critical: rgb(var(--rd-critical-rgb));
+  --rd-high: rgb(var(--rd-high-rgb));
+  --rd-medium: rgb(var(--rd-medium-rgb));
+  --rd-low: rgb(var(--rd-low-rgb));
+}
+
+.theme-dark {
+  --accent-h: 152;
+  --accent-s: 16%;
+  --accent-l: 64%;
+
+  --rd-critical-rgb: 207, 122, 122;
+  --rd-high-rgb: 201, 152, 116;
+  --rd-medium-rgb: 194, 178, 130;
+  --rd-low-rgb: 139, 163, 184;
+  --rd-trust-rgb: 148, 178, 164;
+  --rd-neutral-rgb: 142, 150, 157;
+
+  --color-base-00: #15181b;
+  --color-base-05: #181b1f;
+  --color-base-10: #1a1e22;
+  --color-base-20: #15181b;
+  --color-base-25: #1e2226;
+  --color-base-30: #22272b;
+  --color-base-35: #31373d;
+  --color-base-40: #454c53;
+  --color-base-50: #727a82;
+  --color-base-60: #969ea5;
+  --color-base-70: #adb4ba;
+  --color-base-100: #cfd4d8;
+
+  --color-accent-1: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --color-accent-2: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 10%));
+  --background-secondary-alt: var(--color-base-20);
+  --text-on-accent: #101315;
+  --highlight-background: rgba(255, 255, 255, 0.16);
+  --rd-redaction: #454c53;
+}
+
+.theme-light {
+  --accent-h: 156;
+  --accent-s: 26%;
+  --accent-l: 30%;
+
+  --rd-critical-rgb: 156, 58, 58;
+  --rd-high-rgb: 142, 84, 44;
+  --rd-medium-rgb: 112, 94, 40;
+  --rd-low-rgb: 66, 98, 126;
+  --rd-trust-rgb: 57, 96, 80;
+  --rd-neutral-rgb: 92, 101, 109;
+
+  --color-base-00: #f9fafa;
+  --color-base-05: #f4f5f6;
+  --color-base-10: #f1f3f3;
+  --color-base-20: #f9fafa;
+  --color-base-25: #e7eaea;
+  --color-base-30: #e4e7e8;
+  --color-base-35: #ccd2d4;
+  --color-base-40: #b0b8bc;
+  --color-base-50: #747d84;
+  --color-base-60: #596269;
+  --color-base-70: #485158;
+  --color-base-100: #20262b;
+
+  --color-accent-1: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --color-accent-2: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) - 7%));
+  --background-secondary-alt: var(--color-base-20);
+  --text-on-accent: #ffffff;
+  --highlight-background: rgba(0, 0, 0, 0.12);
+  --rd-redaction: #20262b;
+}
+
+/* ---------- Interface ---------- */
+
+.workspace-tab-header-inner-title,
+.nav-file-title,
+.nav-folder-title,
+.view-header-title-container,
+.view-header-breadcrumb,
+.status-bar,
+.tree-item-self {
+  font-family: var(--font-monospace);
+  letter-spacing: -0.01em;
+}
+
+.workspace-tab-header-container,
+.view-header,
+.status-bar {
+  box-shadow: none;
+}
+
+.rd-focus .workspace-ribbon,
+.rd-focus .workspace-split.mod-left-split,
+.rd-focus .workspace-split.mod-right-split,
+.rd-focus .status-bar {
+  opacity: 0.4;
+  transition: opacity 160ms ease;
+}
+
+.rd-focus .workspace-ribbon:hover,
+.rd-focus .workspace-split.mod-left-split:hover,
+.rd-focus .workspace-split.mod-right-split:hover,
+.rd-focus .workspace-split:focus-within,
+.rd-focus .status-bar:hover {
+  opacity: 1;
+}
+
+.rd-mono-prose {
+  --font-text-theme: "Theme Mono";
+}
+
+/* ---------- Notes ---------- */
+
+.markdown-rendered a.external-link {
+  text-decoration-color: var(--text-faint);
+  text-underline-offset: 0.2em;
+}
+
+.markdown-rendered .internal-link.is-unresolved,
+.markdown-source-view.mod-cm6 .is-unresolved .cm-underline {
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
+.markdown-rendered table {
+  font-variant-numeric: tabular-nums;
+}
+
+.markdown-rendered thead > tr > th {
+  border-width: 0 0 1px;
+}
+
+.markdown-rendered tbody > tr > td {
+  border-width: 0 0 1px;
+}
+
+/* http:// is flagged, https:// is not */
+body:not(.rd-no-http-flag) .markdown-rendered a.external-link[href^="http://"] {
+  color: var(--rd-critical);
+  text-decoration-color: currentcolor;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 1px;
+}
+
+/* ---------- Callouts: one rule, one colour ---------- */
+
+.callout {
+  background-color: transparent;
+  border-left: 1px solid rgb(var(--callout-color));
+  mix-blend-mode: normal;
+}
+
+.callout-title {
+  font-family: var(--font-monospace);
+}
+
+.callout-icon {
+  color: rgb(var(--callout-color));
+}
+
+.callout[data-callout="critical"] {
+  --callout-color: var(--rd-critical-rgb);
+  --callout-icon: lucide-octagon-alert;
+}
+
+.callout[data-callout="high"] {
+  --callout-color: var(--rd-high-rgb);
+  --callout-icon: lucide-triangle-alert;
+}
+
+.callout[data-callout="medium"] {
+  --callout-color: var(--rd-medium-rgb);
+  --callout-icon: lucide-circle-alert;
+}
+
+.callout[data-callout="low"] {
+  --callout-color: var(--rd-low-rgb);
+  --callout-icon: lucide-info;
+}
+
+.callout[data-callout="flag"] {
+  --callout-color: var(--rd-trust-rgb);
+  --callout-icon: lucide-flag;
+}
+
+.callout[data-callout="ioc"] {
+  --callout-color: var(--rd-neutral-rgb);
+  --callout-icon: lucide-fingerprint;
+}
+
+/* ---------- Redaction: cosmetic only, the text stays in the file ---------- */
+
+.redact mark,
+.rd-redact-all .markdown-rendered mark,
+.redact.markdown-source-view.mod-cm6 .cm-line:not(.cm-active) .cm-highlight,
+.rd-redact-all .markdown-source-view.mod-cm6 .cm-line:not(.cm-active) .cm-highlight {
+  background-color: var(--rd-redaction);
+  color: transparent;
+  border-radius: 0;
+  transition: color 120ms ease, background-color 120ms ease;
+}
+
+.redact mark:hover,
+.rd-redact-all .markdown-rendered mark:hover,
+.redact.markdown-source-view.mod-cm6 .cm-line:not(.cm-active) .cm-highlight:hover,
+.rd-redact-all .markdown-source-view.mod-cm6 .cm-line:not(.cm-active) .cm-highlight:hover {
+  background-color: var(--highlight-background);
+  color: var(--text-normal);
+}
+
+/* ---------- TLP 2.0 marking in the note header ---------- */
+
+.workspace-leaf-content:has(.view-content .tlp-red) {
+  --rd-tlp: "TLP:RED";
+  --rd-tlp-color: var(--rd-critical);
+}
+
+.workspace-leaf-content:has(.view-content .tlp-amber-strict) {
+  --rd-tlp: "TLP:AMBER+STRICT";
+  --rd-tlp-color: var(--rd-medium);
+}
+
+.workspace-leaf-content:has(.view-content .tlp-amber) {
+  --rd-tlp: "TLP:AMBER";
+  --rd-tlp-color: var(--rd-medium);
+}
+
+.workspace-leaf-content:has(.view-content .tlp-green) {
+  --rd-tlp: "TLP:GREEN";
+  --rd-tlp-color: var(--text-accent);
+}
+
+.workspace-leaf-content:has(.view-content .tlp-clear) {
+  --rd-tlp: "TLP:CLEAR";
+  --rd-tlp-color: var(--text-muted);
+}
+
+.workspace-leaf-content:has(.view-content [class*="tlp-"]) .view-header-title-container::after {
+  content: var(--rd-tlp);
+  flex: none;
+  margin-inline-start: 12px;
+  color: var(--rd-tlp-color);
+  font-family: var(--font-monospace);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-focus .workspace-ribbon,
+  .rd-focus .workspace-split,
+  .rd-focus .status-bar,
+  .markdown-rendered mark {
+    transition: none;
+  }
+}
+
+/* ---------- Redacted ---------- */
+
+.theme-dark {
+  --accent-h: 0;
+  --accent-s: 0%;
+  --accent-l: 82%;
+  --color-base-00: #171717;
+  --color-base-05: #1a1a1a;
+  --color-base-10: #1d1d1d;
+  --color-base-20: #171717;
+  --color-base-25: #222222;
+  --color-base-30: #262626;
+  --color-base-35: #313131;
+  --color-base-40: #494949;
+  --color-base-50: #7c7c7c;
+  --color-base-60: #a1a1a1;
+  --color-base-70: #b7b7b7;
+  --color-base-100: #d4d4d4;
+  --rd-redaction: #494949;
+}
+
+.theme-light {
+  --accent-h: 0;
+  --accent-s: 0%;
+  --accent-l: 22%;
+  --color-base-00: #fafafa;
+  --color-base-05: #f6f6f6;
+  --color-base-10: #f3f3f3;
+  --color-base-20: #fafafa;
+  --color-base-25: #ebebeb;
+  --color-base-30: #e4e4e4;
+  --color-base-35: #d2d2d2;
+  --color-base-40: #b6b6b6;
+  --color-base-50: #7a7a7a;
+  --color-base-60: #5d5d5d;
+  --color-base-70: #4d4d4d;
+  --color-base-100: #1f1f1f;
+  --rd-redaction: #1f1f1f;
+}
+
+body {
+  --h1-font: var(--font-interface);
+  --h2-font: var(--font-interface);
+  --h3-font: var(--font-interface);
+  --h4-font: var(--font-interface);
+  --h5-font: var(--font-interface);
+  --h6-font: var(--font-interface);
+  --inline-title-font: var(--font-interface);
+  --h1-size: 1.45em;
+  --h2-size: 1.15em;
+  --h3-size: 1em;
+  --h4-size: 1em;
+  --h5-size: 0.92em;
+  --h6-size: 0.92em;
+  --link-decoration: underline;
+  --link-decoration-thickness: 1px;
+  --code-string: var(--text-muted);
+  --code-value: var(--text-normal);
+  --rd-high-rgb: 142, 142, 142;
+  --rd-medium-rgb: 142, 142, 142;
+  --rd-low-rgb: 142, 142, 142;
+  --rd-trust-rgb: 142, 142, 142;
+  --rd-neutral-rgb: 142, 142, 142;
+}
+.theme-dark, .theme-light { --rd-high-rgb: 142, 142, 142; --rd-medium-rgb: 142, 142, 142; --rd-low-rgb: 142, 142, 142; --rd-trust-rgb: 142, 142, 142; --rd-neutral-rgb: 142, 142, 142; }
+.callout-title { font-family: var(--font-interface); }
+.workspace-tab-header-inner-title, .nav-file-title, .nav-folder-title, .view-header-title-container, .view-header-breadcrumb, .status-bar, .tree-item-self { font-family: var(--font-interface); letter-spacing: 0; }
+
+/* ---------- Icon sizes and strokes, also for icons outside the custom set ---------- */
+
+body {
+  --icon-s: 18px;
+  --icon-m: 18px;
+  --icon-s-stroke-width: 2px;
+  --icon-m-stroke-width: 2px;
+}
+
+svg.svg-icon {
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.collapse-icon svg.svg-icon.right-triangle {
+  width: 9px;
+  height: 9px;
+}
+
+/* ---------- Errors use the one permitted colour, muted ---------- */
+
+.theme-dark,
+.theme-light {
+  --color-red-rgb: var(--rd-critical-rgb);
+  --color-red: rgb(var(--rd-critical-rgb));
+}
