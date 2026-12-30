@@ -446,6 +446,12 @@ body:not(.rd-no-http-flag) .markdown-rendered a.external-link[href^="http://"] {
   --color-base-70: #b7b7b7;
   --color-base-100: #d4d4d4;
   --rd-redaction: #494949;
+  --code-keyword: #c678dd;
+  --code-tag: #e5c07b;
+  --code-function: #61afef;
+  --code-property: #56b6c2;
+  --code-string: #98c379;
+  --code-value: #d19a66;
 }
 
 .theme-light {
@@ -465,6 +471,12 @@ body:not(.rd-no-http-flag) .markdown-rendered a.external-link[href^="http://"] {
   --color-base-70: #4d4d4d;
   --color-base-100: #1f1f1f;
   --rd-redaction: #1f1f1f;
+  --code-keyword: #a626a4;
+  --code-tag: #8a5d00;
+  --code-function: #2f66d8;
+  --code-property: #0b7285;
+  --code-string: #37772f;
+  --code-value: #96500f;
 }
 
 body {
@@ -483,8 +495,6 @@ body {
   --h6-size: 0.92em;
   --link-decoration: underline;
   --link-decoration-thickness: 1px;
-  --code-string: var(--text-muted);
-  --code-value: var(--text-normal);
   --rd-high-rgb: 142, 142, 142;
   --rd-medium-rgb: 142, 142, 142;
   --rd-low-rgb: 142, 142, 142;

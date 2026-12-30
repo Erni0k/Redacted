@@ -1,12 +1,12 @@
 # Redacted
 
-A greyscale Obsidian theme for security notes and code. Red is the only colour, and it is kept for things that can hurt you.
+A greyscale Obsidian theme for security notes and code. Red is kept for things that can hurt you, and the only other colours are in code.
 
 ![The same note in the light and dark theme, split diagonally](screenshots/light-dark.png)
 
-## One colour
+## Red means danger
 
-The interface, links and syntax highlighting are grey. These turn red:
+The interface and links are grey. Syntax highlighting is in colour, but never red. These turn red:
 
 - critical, error, failure and bug callouts
 - `http://` links in reading view, because they are not encrypted
